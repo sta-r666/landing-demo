@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 · 青柚校园二手</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-100 flex items-center justify-center px-4">
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
+    <div class="text-center mb-6">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-blue-600 text-white text-2xl">青</div>
+      <h1 class="mt-3 text-xl font-bold text-slate-800">青柚校园二手</h1>
+      <p class="text-sm text-slate-500 mt-1">登录后发布闲置、浏览商品并联系卖家</p>
+    </div>
+
+    <form id="loginForm" class="space-y-4">
+      <div>
+        <label for="username" class="block text-sm font-medium text-slate-700 mb-1">学号 / 昵称</label>
+        <input id="username" type="text" required placeholder="例如 20260101"
+          class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div>
+        <label for="password" class="block text-sm font-medium text-slate-700 mb-1">密码</label>
+        <input id="password" type="password" required placeholder="请输入密码"
+          class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div class="flex items-center justify-between text-sm">
+        <label class="flex items-center gap-2 text-slate-600">
+          <input type="checkbox" class="rounded"> 记住我
+        </label>
+        <a href="#" class="text-blue-600 hover:underline">忘记密码？</a>
+      </div>
+      <button type="submit"
+        class="w-full py-2.5 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition">登 录</button>
+      <p class="text-center text-sm text-slate-500">还没有账号？<a href="register.html" class="text-blue-600 hover:underline">立即注册</a></p>
+    </form>
+
+    <p id="loginMsg" class="hidden mt-4 text-center text-sm text-red-600"></p>
+  </div>
+
+  <script>
+    // 教学演示：本地表单校验，不连接真实后端
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var u = document.getElementById('username').value.trim();
+      var p = document.getElementById('password').value.trim();
+      var msg = document.getElementById('loginMsg');
+      if (!u || !p) {
+        msg.textContent = '请填写学号和密码';
+        msg.classList.remove('hidden');
+        return;
+      }
+      localStorage.setItem('campus_user', u);
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

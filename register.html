@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册 · 青柚校园二手</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-100 flex items-center justify-center px-4 py-10">
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
+    <div class="text-center mb-6">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-blue-600 text-white text-2xl">青</div>
+      <h1 class="mt-3 text-xl font-bold text-slate-800">注册账号</h1>
+      <p class="text-sm text-slate-500 mt-1">仅面向本校学生，用于发布和交易闲置物品</p>
+    </div>
+
+    <form id="regForm" class="space-y-4">
+      <div>
+        <label for="username" class="block text-sm font-medium text-slate-700 mb-1">昵称</label>
+        <input id="username" type="text" required placeholder="展示在商品和留言中的名字"
+          class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div>
+        <label for="sid" class="block text-sm font-medium text-slate-700 mb-1">学号</label>
+        <input id="sid" type="text" required placeholder="例如 20260101"
+          class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div>
+        <label for="phone" class="block text-sm font-medium text-slate-700 mb-1">联系方式（QQ / 微信）</label>
+        <input id="phone" type="text" required placeholder="仅卖家可见"
+          class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div>
+        <label for="password" class="block text-sm font-medium text-slate-700 mb-1">设置密码</label>
+        <input id="password" type="password" required placeholder="6 位以上"
+          class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div>
+        <label for="repwd" class="block text-sm font-medium text-slate-700 mb-1">确认密码</label>
+        <input id="repwd" type="password" required placeholder="再次输入密码"
+          class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <button type="submit"
+        class="w-full py-2.5 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition">注 册</button>
+      <p class="text-center text-sm text-slate-500">已有账号？<a href="login.html" class="text-blue-600 hover:underline">返回登录</a></p>
+    </form>
+    <p id="regMsg" class="hidden mt-4 text-center text-sm text-red-600"></p>
+  </div>
+
+  <script>
+    document.getElementById('regForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var p = document.getElementById('password').value.trim();
+      var r = document.getElementById('repwd').value.trim();
+      var msg = document.getElementById('regMsg');
+      if (p.length < 6) { msg.textContent = '密码至少 6 位'; msg.classList.remove('hidden'); return; }
+      if (p !== r) { msg.textContent = '两次输入的密码不一致'; msg.classList.remove('hidden'); return; }
+      localStorage.setItem('campus_user', document.getElementById('username').value.trim());
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

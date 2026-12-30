@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>青柚校园二手 · 校内闲置物品交易平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-slate-800">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold">青</span>
+        <span class="font-bold text-lg">青柚校园二手</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm text-slate-600">
+        <a href="products.html" class="hover:text-blue-600">商品浏览</a>
+        <a href="#features" class="hover:text-blue-600">平台功能</a>
+        <a href="#how" class="hover:text-blue-600">使用流程</a>
+        <a href="faq.html" class="hover:text-blue-600">常见问题</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="login.html" class="text-sm text-slate-600 hover:text-blue-600">登录</a>
+        <a href="publish.html" class="text-sm px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700">免费发布闲置</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-b from-blue-50 to-white">
+    <div class="max-w-6xl mx-auto px-4 py-20 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h1 class="text-3xl md:text-4xl font-bold leading-tight">把校园闲置转给需要的同学，教材、数码、生活用品二手再利用</h1>
+        <p class="mt-4 text-slate-600">面向本校学生的闲置物品交易平台，按分类浏览商品，发布闲置后留下联系方式，线下当面验货交易。</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="products.html" class="px-6 py-3 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700">浏览闲置商品</a>
+          <a href="publish.html" class="px-6 py-3 rounded-lg border border-slate-300 text-slate-700 hover:border-blue-600 hover:text-blue-600">我要发布闲置</a>
+        </div>
+        <p class="mt-4 text-xs text-slate-400">教学演示项目 · 不涉及真实资金交易</p>
+      </div>
+      <div class="h-64 md:h-80 rounded-2xl bg-gradient-to-br from-blue-100 to-slate-100 flex items-center justify-center text-blue-500 text-6xl">🛍</div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section id="benefits" class="max-w-6xl mx-auto px-4 py-16">
+    <h2 class="text-2xl font-bold text-center">使用平台能得到什么</h2>
+    <div class="mt-10 grid md:grid-cols-3 gap-6">
+      <div class="bg-slate-50 rounded-xl p-6">
+        <h3 class="font-semibold">闲置不再堆在宿舍</h3>
+        <p class="mt-2 text-sm text-slate-600">毕业、换季用不上的物品可以转售出去，从堆在床角落灰到交给下一位需要的人。</p>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-6">
+        <h3 class="font-semibold">买二手更省开支</h3>
+        <p class="mt-2 text-sm text-slate-600">教材、小桌板、球拍等常用物品在平台上以低价流转，新生购置生活用品时负担更轻。</p>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-6">
+        <h3 class="font-semibold">校内交易更放心</h3>
+        <p class="mt-2 text-sm text-slate-600">买卖双方都是本校学生，约定校园内地点当面验货，减少跨城邮寄和提前转账的风险。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="bg-slate-50 py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-center">平台主要功能</h2>
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-xl shadow-sm p-6">
+          <div class="h-28 rounded-lg bg-blue-50 flex items-center justify-center text-2xl">📚</div>
+          <h3 class="mt-4 font-semibold">分类浏览商品</h3>
+          <p class="mt-2 text-sm text-slate-600">教材图书、数码电子、生活用品、运动器材分类查看，可按关键词搜索物品名称。</p>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm p-6">
+          <div class="h-28 rounded-lg bg-blue-50 flex items-center justify-center text-2xl">📝</div>
+          <h3 class="mt-4 font-semibold">发布闲置物品</h3>
+          <p class="mt-2 text-sm text-slate-600">填写物品名称、分类、价格、面交地点和描述，提交后展示在商品列表中。</p>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm p-6">
+          <div class="h-28 rounded-lg bg-blue-50 flex items-center justify-center text-2xl">💬</div>
+          <h3 class="mt-4 font-semibold">留言咨询卖家</h3>
+          <p class="mt-2 text-sm text-slate-600">在商品详情页查看成色、地点和卖家信息，留言咨询是否还在、能否议价。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how" class="max-w-6xl mx-auto px-4 py-16">
+    <h2 class="text-2xl font-bold text-center">三步完成交易</h2>
+    <div class="mt-10 grid md:grid-cols-3 gap-6">
+      <div class="text-center">
+        <div class="w-10 h-10 mx-auto rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">1</div>
+        <h3 class="mt-3 font-semibold">注册登录账号</h3>
+        <p class="mt-2 text-sm text-slate-600">填写昵称、学号和联系方式完成注册，登录后即可浏览和发布。</p>
+      </div>
+      <div class="text-center">
+        <div class="w-10 h-10 mx-auto rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">2</div>
+        <h3 class="mt-3 font-semibold">浏览或发布商品</h3>
+        <p class="mt-2 text-sm text-slate-600">买家在列表中挑选物品，卖家填写物品信息提交发布。</p>
+      </div>
+      <div class="text-center">
+        <div class="w-10 h-10 mx-auto rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">3</div>
+        <h3 class="mt-3 font-semibold">留言约当面交易</h3>
+        <p class="mt-2 text-sm text-slate-600">详情页留言沟通，约定校园内地点验货后完成交接。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="bg-slate-50 py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-center">同学怎么说</h2>
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <p class="text-sm text-slate-600">“毕业前把教材和小桌板挂了出去，两天就转给了同院系的学弟，省得搬回家。”</p>
+          <p class="mt-3 text-xs text-slate-400">信息工程学院 · 应届毕业生（演示评价）</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <p class="text-sm text-slate-600">“入学时在平台上收了一套高数教材，比新书便宜不少，笔记还能参考。”</p>
+          <p class="mt-3 text-xs text-slate-400">计算机学院 · 大一同学（演示评价）</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <p class="text-sm text-slate-600">“羽毛球拍打得少，挂平台后约在体育馆当面试拍，当面给钱比较踏实。”</p>
+          <p class="mt-3 text-xs text-slate-400">软件学院 · 大三同学（演示评价）</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-blue-600">
+    <div class="max-w-6xl mx-auto px-4 py-16 text-center text-white">
+      <h2 class="text-2xl font-bold">现在就把闲置物品挂出来</h2>
+      <p class="mt-3 text-blue-100">填写物品信息即可发布，校内当面交易，不收取发布费用。</p>
+      <a href="publish.html" class="inline-block mt-6 px-8 py-3 rounded-lg bg-white text-blue-600 font-medium hover:bg-blue-50">免费发布闲置</a>
+    </div>
+  </section>
+
+  <!-- Pricing (演示档位说明) -->
+  <section class="max-w-6xl mx-auto px-4 py-16">
+    <h2 class="text-2xl font-bold text-center">使用方式</h2>
+    <div class="mt-10 grid md:grid-cols-3 gap-6">
+      <div class="border border-slate-200 rounded-xl p-6">
+        <h3 class="font-semibold">浏览者</h3>
+        <p class="mt-2 text-3xl font-bold">免费</p>
+        <ul class="mt-4 text-sm text-slate-600 space-y-2">
+          <li>· 浏览全部闲置商品</li>
+          <li>· 按分类和关键词搜索</li>
+          <li>· 详情页留言咨询</li>
+        </ul>
+      </div>
+      <div class="border-2 border-blue-600 rounded-xl p-6 relative">
+        <span class="absolute -top-3 left-6 px-2 py-0.5 text-xs bg-blue-600 text-white rounded">常用</span>
+        <h3 class="font-semibold">卖家</h3>
+        <p class="mt-2 text-3xl font-bold">免费发布</p>
+        <ul class="mt-4 text-sm text-slate-600 space-y-2">
+          <li>· 发布闲置物品信息</li>
+          <li>· 填写价格与面交地点</li>
+          <li>· 回复买家留言咨询</li>
+        </ul>
+      </div>
+      <div class="border border-slate-200 rounded-xl p-6">
+        <h3 class="font-semibold">平台规则</h3>
+        <p class="mt-2 text-sm text-slate-600">物品需为本人合法所有，违禁、盗版物品不得发布；交易以校园当面验货为准。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-slate-50 py-16">
+    <div class="max-w-3xl mx-auto px-4">
+      <h2 class="text-2xl font-bold text-center mb-8">常见问题</h2>
+      <div class="space-y-4">
+        <details class="bg-white rounded-xl p-5">
+          <summary class="font-medium">发布商品需要收费吗？</summary>
+          <p class="mt-3 text-sm text-slate-600">校内闲置发布和浏览均免费，平台不向卖家抽取成交费用。</p>
+        </details>
+        <details class="bg-white rounded-xl p-5">
+          <summary class="font-medium">交易方式是什么？</summary>
+          <p class="mt-3 text-sm text-slate-600">默认线下当面交易，在校园内约定地点验货后付款，不建议提前转账。</p>
+        </details>
+        <details class="bg-white rounded-xl p-5">
+          <summary class="font-medium">哪些物品不能发布？</summary>
+          <p class="mt-3 text-sm text-slate-600">违规电器、假货盗版、违禁药品及学校规定禁止流通的物品不得发布。</p>
+        </details>
+        <details class="bg-white rounded-xl p-5">
+          <summary class="font-medium">个人信息会被公开吗？</summary>
+          <p class="mt-3 text-sm text-slate-600">联系方式仅在咨询成交环节提供，平台不会公开学号、宿舍号等敏感信息。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-800 text-slate-300">
+    <div class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
+      <div>
+        <h4 class="font-semibold text-white mb-2">产品</h4>
+        <p><a href="products.html" class="hover:text-white">商品列表</a></p>
+        <p><a href="publish.html" class="hover:text-white">发布闲置</a></p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-2">资源</h4>
+        <p><a href="faq.html" class="hover:text-white">常见问题</a></p>
+        <p><a href="contact.html" class="hover:text-white">联系我们</a></p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-2">公司</h4>
+        <p><a href="about.html" class="hover:text-white">关于我们</a></p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-2">法务</h4>
+        <p><a href="privacy.html" class="hover:text-white">隐私政策</a></p>
+        <p><a href="terms.html" class="hover:text-white">服务条款</a></p>
+      </div>
+    </div>
+    <div class="border-t border-slate-700 py-4 text-center text-xs text-slate-400">
+      © 2027 青柚校园二手 · 教学演示项目
+    </div>
+  </footer>
+
+</body>
+</html>
