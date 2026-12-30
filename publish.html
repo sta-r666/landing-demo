@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>发布闲置 · 青柚校园二手</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-100">
+  <header class="bg-white shadow-sm sticky top-0 z-10">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold">青</span>
+        <span class="font-bold text-slate-800">青柚校园二手</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-600">
+        <a href="index.html" class="hover:text-blue-600">首页</a>
+        <a href="products.html" class="hover:text-blue-600">商品列表</a>
+        <a href="publish.html" class="text-blue-600 font-medium">发布闲置</a>
+        <a href="about.html" class="hover:text-blue-600">关于我们</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="login.html" class="text-sm text-slate-600 hover:text-blue-600">登录</a>
+        <a href="publish.html" class="text-sm px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700">发布闲置</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 py-8">
+    <h1 class="text-xl font-bold text-slate-800 mb-6">发布闲置物品</h1>
+    <form id="pubForm" class="bg-white rounded-2xl shadow-sm p-6 space-y-5">
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">物品名称</label>
+        <input id="title" type="text" required placeholder="例如 九成新高数教材"
+          class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">分类</label>
+        <select id="cat" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 bg-white">
+          <option value="book">教材图书</option>
+          <option value="digital">数码电子</option>
+          <option value="life">生活用品</option>
+          <option value="sports">运动器材</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">价格（元）</label>
+          <input id="price" type="number" min="0" required placeholder="0"
+            class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">面交地点</label>
+          <input id="place" type="text" required placeholder="例如 东区宿舍"
+            class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">物品描述</label>
+        <textarea id="desc" rows="4" required placeholder="写出物品成色、购买时间、转手原因"
+          class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">联系方式（QQ / 微信）</label>
+        <input id="contact" type="text" required placeholder="仅成交后双方可见"
+          class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+      </div>
+      <button type="submit" class="w-full py-2.5 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700">提交发布</button>
+      <p id="pubMsg" class="hidden text-center text-sm text-green-600"></p>
+    </form>
+  </main>
+
+  <footer class="bg-slate-800 text-slate-300 mt-12">
+    <div class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
+      <div><h4 class="font-semibold text-white mb-2">产品</h4><p><a href="products.html" class="hover:text-white">商品列表</a></p><p><a href="publish.html" class="hover:text-white">发布闲置</a></p></div>
+      <div><h4 class="font-semibold text-white mb-2">资源</h4><p><a href="faq.html" class="hover:text-white">常见问题</a></p><p><a href="contact.html" class="hover:text-white">联系我们</a></p></div>
+      <div><h4 class="font-semibold text-white mb-2">公司</h4><p><a href="about.html" class="hover:text-white">关于我们</a></p></div>
+      <div><h4 class="font-semibold text-white mb-2">法务</h4><p><a href="privacy.html" class="hover:text-white">隐私政策</a></p><p><a href="terms.html" class="hover:text-white">服务条款</a></p></div>
+    </div>
+    <div class="border-t border-slate-700 py-4 text-center text-xs text-slate-400">© 2027 青柚校园二手 · 教学演示项目</div>
+  </footer>
+
+  <script>
+    document.getElementById('pubForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var msg = document.getElementById('pubMsg');
+      msg.textContent = '发布成功（演示），可在商品列表页查看。';
+      msg.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

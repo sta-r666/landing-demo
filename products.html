@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商品列表 · 青柚校园二手</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-100">
+  <header class="bg-white shadow-sm sticky top-0 z-10">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold">青</span>
+        <span class="font-bold text-slate-800">青柚校园二手</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-600">
+        <a href="index.html" class="hover:text-blue-600">首页</a>
+        <a href="products.html" class="text-blue-600 font-medium">商品列表</a>
+        <a href="publish.html" class="hover:text-blue-600">发布闲置</a>
+        <a href="about.html" class="hover:text-blue-600">关于我们</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="login.html" class="text-sm text-slate-600 hover:text-blue-600">登录</a>
+        <a href="publish.html" class="text-sm px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700">发布闲置</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-6">
+      <h1 class="text-xl font-bold text-slate-800">全部闲置物品</h1>
+      <div class="flex gap-2">
+        <select id="category" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+          <option value="all">全部分类</option>
+          <option value="book">教材图书</option>
+          <option value="digital">数码电子</option>
+          <option value="life">生活用品</option>
+          <option value="sports">运动器材</option>
+        </select>
+        <input id="kw" type="text" placeholder="搜索商品名称"
+          class="px-3 py-2 rounded-lg border border-slate-300 text-sm w-48">
+      </div>
+    </div>
+
+    <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </main>
+
+  <footer class="bg-slate-800 text-slate-300 mt-12">
+    <div class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
+      <div>
+        <h4 class="font-semibold text-white mb-2">产品</h4>
+        <p><a href="products.html" class="hover:text-white">商品列表</a></p>
+        <p><a href="publish.html" class="hover:text-white">发布闲置</a></p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-2">资源</h4>
+        <p><a href="faq.html" class="hover:text-white">常见问题</a></p>
+        <p><a href="contact.html" class="hover:text-white">联系我们</a></p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-2">公司</h4>
+        <p><a href="about.html" class="hover:text-white">关于我们</a></p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-2">法务</h4>
+        <p><a href="privacy.html" class="hover:text-white">隐私政策</a></p>
+        <p><a href="terms.html" class="hover:text-white">服务条款</a></p>
+      </div>
+    </div>
+    <div class="border-t border-slate-700 py-4 text-center text-xs text-slate-400">
+      © 2027 青柚校园二手 · 教学演示项目
+    </div>
+  </footer>
+
+  <script>
+    var goods = [
+      { id: 1, cat: 'book', title: '高等数学（第七版）上册', price: 18, seller: '计算机学院 李同学', place: '东区宿舍', desc: '八成新，笔记较少，适合大一新生使用。' },
+      { id: 2, cat: 'digital', title: '蓝牙耳机（白色）', price: 65, seller: '软件学院 王同学', place: '图书馆门口', desc: '使用半年，音质正常，配件齐全。' },
+      { id: 3, cat: 'life', title: '折叠床上小桌板', price: 25, seller: '信息工程学院 张同学', place: '西区二栋', desc: '可折叠，承重好，毕业了转出。' },
+      { id: 4, cat: 'book', title: '考研英语词汇书', price: 12, seller: '外语学院 赵同学', place: '南区食堂旁', desc: '已划重点，无缺页。' },
+      { id: 5, cat: 'sports', title: '羽毛球拍（单拍）', price: 40, seller: '体育学院 陈同学', place: '体育馆', desc: '拉线正常，送一个手胶。' },
+      { id: 6, cat: 'digital', title: '机械键盘 87 键', price: 120, seller: '软件学院 刘同学', place: '东区宿舍', desc: '青轴，手感清脆，可当面试敲。' }
+    ];
+
+    function render(list) {
+      var grid = document.getElementById('grid');
+      if (!list.length) { grid.innerHTML = '<p class="text-slate-500 col-span-3">暂无符合条件的商品</p>'; return; }
+      grid.innerHTML = list.map(function (g) {
+        return '<div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition">' +
+          '<div class="h-36 bg-gradient-to-br from-blue-100 to-slate-100 flex items-center justify-center text-blue-500 text-3xl">🛍</div>' +
+          '<div class="p-4">' +
+            '<h3 class="font-medium text-slate-800">' + g.title + '</h3>' +
+            '<p class="text-sm text-slate-500 mt-1 line-clamp-2">' + g.desc + '</p>' +
+            '<div class="mt-3 flex items-center justify-between">' +
+              '<span class="text-blue-600 font-bold">¥' + g.price + '</span>' +
+              '<span class="text-xs text-slate-400">' + g.place + '</span>' +
+            '</div>' +
+            '<p class="text-xs text-slate-500 mt-1">卖家：' + g.seller + '</p>' +
+            '<a href="detail.html?id=' + g.id + '" class="mt-3 block text-center text-sm py-2 rounded-lg border border-blue-600 text-blue-600 hover:bg-blue-50">查看详情</a>' +
+          '</div></div>';
+      }).join('');
+    }
+
+    function filter() {
+      var c = document.getElementById('category').value;
+      var k = document.getElementById('kw').value.trim();
+      var list = goods.filter(function (g) {
+        return (c === 'all' || g.cat === c) && (!k || g.title.indexOf(k) >= 0);
+      });
+      render(list);
+    }
+    document.getElementById('category').addEventListener('change', filter);
+    document.getElementById('kw').addEventListener('input', filter);
+    render(goods);
+  </script>
+</body>
+</html>
