@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商品详情 · 青柚校园二手</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-100">
+  <header class="bg-white shadow-sm sticky top-0 z-10">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2">
+        <span class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold">青</span>
+        <span class="font-bold text-slate-800">青柚校园二手</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-600">
+        <a href="index.html" class="hover:text-blue-600">首页</a>
+        <a href="products.html" class="text-blue-600 font-medium">商品列表</a>
+        <a href="publish.html" class="hover:text-blue-600">发布闲置</a>
+        <a href="about.html" class="hover:text-blue-600">关于我们</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="login.html" class="text-sm text-slate-600 hover:text-blue-600">登录</a>
+        <a href="publish.html" class="text-sm px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700">发布闲置</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    <a href="products.html" class="text-sm text-slate-500 hover:text-blue-600">← 返回商品列表</a>
+    <div id="detail" class="mt-4 bg-white rounded-2xl shadow-sm p-6"></div>
+
+    <section class="mt-6 bg-white rounded-2xl shadow-sm p-6">
+      <h2 class="font-bold text-slate-800 mb-3">留言咨询</h2>
+      <textarea id="msg" rows="3" placeholder="填写想咨询的问题，例如是否还在、能不能小刀"
+        class="w-full px-4 py-3 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+      <button id="sendMsg" class="mt-3 px-5 py-2.5 rounded-lg bg-blue-600 text-white text-sm hover:bg-blue-700">发送咨询</button>
+      <ul id="msgList" class="mt-4 space-y-2 text-sm text-slate-600"></ul>
+    </section>
+  </main>
+
+  <footer class="bg-slate-800 text-slate-300 mt-12">
+    <div class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
+      <div><h4 class="font-semibold text-white mb-2">产品</h4><p><a href="products.html" class="hover:text-white">商品列表</a></p><p><a href="publish.html" class="hover:text-white">发布闲置</a></p></div>
+      <div><h4 class="font-semibold text-white mb-2">资源</h4><p><a href="faq.html" class="hover:text-white">常见问题</a></p><p><a href="contact.html" class="hover:text-white">联系我们</a></p></div>
+      <div><h4 class="font-semibold text-white mb-2">公司</h4><p><a href="about.html" class="hover:text-white">关于我们</a></p></div>
+      <div><h4 class="font-semibold text-white mb-2">法务</h4><p><a href="privacy.html" class="hover:text-white">隐私政策</a></p><p><a href="terms.html" class="hover:text-white">服务条款</a></p></div>
+    </div>
+    <div class="border-t border-slate-700 py-4 text-center text-xs text-slate-400">© 2027 青柚校园二手 · 教学演示项目</div>
+  </footer>
+
+  <script>
+    var goods = [
+      { id: 1, cat: 'book', title: '高等数学（第七版）上册', price: 18, seller: '计算机学院 李同学', place: '东区宿舍', desc: '八成新，笔记较少，适合大一新生使用。' },
+      { id: 2, cat: 'digital', title: '蓝牙耳机（白色）', price: 65, seller: '软件学院 王同学', place: '图书馆门口', desc: '使用半年，音质正常，配件齐全。' },
+      { id: 3, cat: 'life', title: '折叠床上小桌板', price: 25, seller: '信息工程学院 张同学', place: '西区二栋', desc: '可折叠，承重好，毕业了转出。' },
+      { id: 4, cat: 'book', title: '考研英语词汇书', price: 12, seller: '外语学院 赵同学', place: '南区食堂旁', desc: '已划重点，无缺页。' },
+      { id: 5, cat: 'sports', title: '羽毛球拍（单拍）', price: 40, seller: '体育学院 陈同学', place: '体育馆', desc: '拉线正常，送一个手胶。' },
+      { id: 6, cat: 'digital', title: '机械键盘 87 键', price: 120, seller: '软件学院 刘同学', place: '东区宿舍', desc: '青轴，手感清脆，可当面试敲。' }
+    ];
+    var q = new URLSearchParams(location.search);
+    var g = goods.find(function (x) { return String(x.id) === q.get('id'); }) || goods[0];
+    document.getElementById('detail').innerHTML =
+      '<div class="grid md:grid-cols-2 gap-6">' +
+        '<div class="h-56 rounded-xl bg-gradient-to-br from-blue-100 to-slate-100 flex items-center justify-center text-blue-500 text-5xl">🛍</div>' +
+        '<div>' +
+          '<h1 class="text-2xl font-bold text-slate-800">' + g.title + '</h1>' +
+          '<p class="mt-2 text-3xl font-bold text-blue-600">¥' + g.price + '</p>' +
+          '<p class="mt-3 text-sm text-slate-600">卖家：' + g.seller + '</p>' +
+          '<p class="text-sm text-slate-600">面交地点：' + g.place + '</p>' +
+          '<p class="mt-3 text-sm text-slate-500 leading-relaxed">' + g.desc + '</p>' +
+          '<button class="mt-5 w-full md:w-auto px-6 py-2.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700">联系卖家</button>' +
+        '</div>' +
+      '</div>';
+
+    var msgs = [];
+    document.getElementById('sendMsg').addEventListener('click', function () {
+      var t = document.getElementById('msg').value.trim();
+      if (!t) return;
+      msgs.push(t);
+      document.getElementById('msgList').innerHTML = msgs.map(function (m) {
+        return '<li class="bg-slate-50 rounded-lg px-3 py-2">我：' + m + '</li>';
+      }).join('');
+      document.getElementById('msg').value = '';
+    });
+  </script>
+</body>
+</html>
